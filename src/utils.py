@@ -7,7 +7,7 @@ from mutagen.flac import Picture
 from mutagen.oggopus import OggOpus
 from PIL import Image
 
-from track import Track
+from models import Track
 
 
 def _cover(url: str) -> str:

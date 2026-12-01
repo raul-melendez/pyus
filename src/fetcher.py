@@ -4,7 +4,7 @@ from pathlib import Path
 
 from yt_dlp import YoutubeDL
 
-from track import Track
+from models import Track
 
 
 class Fetcher:
