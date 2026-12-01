@@ -7,7 +7,7 @@ from mutagen.flac import Picture
 from mutagen.oggopus import OggOpus
 from PIL import Image
 
-from track import TrackInfo
+from track import Track
 
 
 def _cover(url: str) -> str:
@@ -32,7 +32,7 @@ def _cover(url: str) -> str:
     return base64.b64encode(pic.write()).decode("ascii")
 
 
-def tag(track: TrackInfo) -> None:
+def tag(track: Track) -> None:
     audio = OggOpus(track.output_file)
     fields = {
         "title": track.title,

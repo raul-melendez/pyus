@@ -4,11 +4,11 @@ from pathlib import Path
 
 from yt_dlp import YoutubeDL
 
-from track import TrackInfo
+from track import Track
 
 
 class Fetcher:
-    def fetch(self, url: str) -> TrackInfo | str:
+    def fetch(self, url: str) -> Track | str:
         opts = {
             "quiet": True,
             "no_warnings": True,
@@ -19,7 +19,7 @@ class Fetcher:
         if info:
             title = info.get("track") or info.get("title")
             album = info.get("album")
-            return TrackInfo(
+            return Track(
                 output_file=Path(f"{self._sanitize(f'{album} - {title}')}.opus"),
                 url=url,
                 url_id=info.get("id"),

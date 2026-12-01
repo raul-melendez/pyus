@@ -3,7 +3,7 @@ from pathlib import Path
 
 from yt_dlp import YoutubeDL
 
-from track import TrackInfo
+from track import Track
 
 ProgressCallback = Callable[[dict], None]
 
@@ -18,7 +18,7 @@ class Downloader:
 
     def download(
         self,
-        track: TrackInfo,
+        track: Track,
         progress_hook: ProgressCallback | None = None,
     ) -> bool:
         track.output_file = self.output_dir / track.output_file
@@ -48,7 +48,7 @@ class Downloader:
         except Exception:  # noqa: BLE001
             return False
 
-    def exists(self, track: TrackInfo) -> bool:
+    def exists(self, track: Track) -> bool:
         ids = self.id_history.read_text().splitlines()
         return track.url_id in ids
 
