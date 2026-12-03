@@ -11,7 +11,7 @@ from fetcher import Fetcher
 from utils import tag, urls_from_txt
 
 # ----- config
-OUTPUT_DIR = Path.home() / "Música"
+OUTPUT_DIR = Path.home() / "Music"
 INPUT_FILE = OUTPUT_DIR / "urls.txt"
 HISTORY_FILE = "history.txt"
 QUALITY = "128"

@@ -6,8 +6,9 @@ import requests
 from mutagen.flac import Picture
 from mutagen.oggopus import OggOpus
 from PIL import Image
+from ytmusicapi import YTMusic
 
-from models import Track
+from models import ItemInfo, SearchFilter, SearchResult, Track
 
 
 def _cover(url: str) -> str:
@@ -52,3 +53,41 @@ def tag(track: Track) -> None:
 
 def urls_from_txt(txt: Path) -> list[str]:
     return txt.read_text().splitlines()
+
+
+def search(
+    query: str,
+    filter: SearchFilter = SearchFilter.SONGS,
+) -> SearchResult:
+    ytmusic = YTMusic()
+    results = ytmusic.search(query, filter.value)
+    items = []
+    for result in results:
+        if result["resultType"] not in ["song", "video"]:
+            continue
+
+        items.append(
+            ItemInfo(
+                type=result["resultType"],
+                url=_parse_url(result["videoId"]),
+                title=result["title"],
+                artists=[artist["name"] for artist in result.get("artists", [])],
+                album=result.get("album", {}).get("name")
+                if result.get("album")
+                else None,
+            )
+        )
+    return SearchResult(items=items)
+
+
+def _parse_url(video_id: str) -> str:
+    return f"https://music.youtube.com/watch?v={video_id}"
+
+
+def show_search_results(search_result: SearchResult) -> None:
+    for i, item in enumerate(search_result.items):
+        print(f"{i + 1}. {item.title} - {item.artists}")
+
+
+def select_result(i: int, search_result: SearchResult) -> str:
+    return search_result.items[i - 1].url
