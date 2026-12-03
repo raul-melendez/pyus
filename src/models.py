@@ -5,7 +5,7 @@ from pathlib import Path
 
 @dataclass
 class Track:
-    output_file: Path
+    out_file: Path
     url: str
     url_id: str
     title: str
