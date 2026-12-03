@@ -1,6 +1,3 @@
-# search.py
-from pathlib import Path
-
 from ytmusicapi import YTMusic
 
 from models import ItemInfo, SearchFilter, SearchResult
@@ -27,10 +24,6 @@ def search(
 
 def _parse_url(video_id: str) -> str:
     return f"https://music.youtube.com/watch?v={video_id}"
-
-
-def urls_from_txt(txt: Path) -> list[str]:
-    return [line.strip() for line in txt.read_text().splitlines() if line.strip()]
 
 
 def show_search_results(search_result: SearchResult) -> None:

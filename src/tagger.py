@@ -1,4 +1,3 @@
-# tagger.py
 import base64
 import shutil
 from io import BytesIO
