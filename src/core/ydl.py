@@ -66,9 +66,7 @@ class YDL:
                 ydl.download([track.url])
         except DownloadError:
             return False
-        track.out_file = (
-            self.out_dir / track.out_file
-        )  # ----- path to the downloaded file
+        track.out_file = self.out_dir / track.out_file
         return True
 
     @staticmethod

@@ -1,5 +1,4 @@
 import base64
-import shutil
 from io import BytesIO
 from pathlib import Path
 
@@ -25,10 +24,13 @@ class Tagger:
         track: Track,
         cover: CoverSource | None = None,
         crop: bool = True,
-    ) -> Path:
-        self._write_tags(track, cover, crop)
-        track.out_file = self._move(track.out_file)
-        return track.out_file
+    ) -> bool:
+        try:
+            self._write_tags(track, cover, crop)
+            track.out_file = self._move(track.out_file)
+        except Exception:  # noqa: BLE001
+            return False
+        return True
 
     def _write_tags(self, track: Track, cover: CoverSource | None, crop: bool) -> None:
         audio = OggOpus(track.out_file)
@@ -49,7 +51,7 @@ class Tagger:
 
     def _move(self, file: Path) -> Path:
         destination = self.out_dir / file.name
-        shutil.move(file, destination)
+        file.rename(destination)
         return destination
 
     def _build_cover(self, source: CoverSource, crop: bool) -> str:
