@@ -12,7 +12,8 @@ from core.ydl import YDL
 
 # ----- app
 app = ttk.App(title="Pyus", theme="pulse-dark")
-app.geometry(f"{app.winfo_screenwidth()}x{app.winfo_screenheight()}")
+app.geometry("2000x1500")
+app.minsize(2000, 1500)
 
 # ----- padding
 SP_XS, SP_SM, SP_MD, SP_LG = 4, 8, 16, 24
