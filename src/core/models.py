@@ -23,6 +23,7 @@ class SearchFilter(str, Enum):
 @dataclass
 class ItemInfo:
     type: str
+    index: int
     url: str
     title: str
     artists: list[str]

@@ -6,7 +6,7 @@ from pathlib import Path
 from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadError
 
-from models import Track
+from .models import Track
 
 ProgressCallback = Callable[[dict], None]
 

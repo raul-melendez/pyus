@@ -8,7 +8,7 @@ from mutagen.flac import Picture
 from mutagen.oggopus import OggOpus
 from PIL import Image
 
-from models import Track
+from .models import Track
 
 CoverSource = str | Path  # ----- url or local path
 
