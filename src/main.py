@@ -1,7 +1,8 @@
 import os
 import sys
 
-os.environ.setdefault("QT_QPA_PLATFORMTHEME", "generic")
+if os.name == "posix":
+    os.environ.setdefault("QT_QPA_PLATFORMTHEME", "generic")
 
 from PySide6.QtWidgets import QApplication
 
