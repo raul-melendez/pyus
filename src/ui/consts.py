@@ -1,0 +1,1 @@
+SP_XS, SP_SM, SP_MD, SP_LG = 4, 8, 16, 24

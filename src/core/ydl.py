@@ -35,7 +35,7 @@ class YDL:
             url=url,
             url_id=info.get("id"),
             title=title,
-            artists=self._parse_artist(info.get("artist")),
+            artists=self._parse_artist(info.get("artist") or info.get("uploader")),
             album=album,
             date=self._parse_date(info.get("release_date")),
             thumbnail_url=info.get("thumbnail"),
