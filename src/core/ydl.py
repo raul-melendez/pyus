@@ -71,7 +71,11 @@ class YDL:
 
     @staticmethod
     def _base_opts() -> dict:
-        return {"quiet": True, "no_warnings": True}
+        return {
+            "quiet": True,
+            "no_warnings": True,
+            "ffmpeg_location": str(Path(__file__).resolve().parents[2] / "bin"),
+        }
 
     @staticmethod
     def _parse_artist(value: str | None) -> list[str]:

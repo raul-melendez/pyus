@@ -1,7 +1,17 @@
 import os
 import sys
 
-if os.name == "posix":
+
+def _is_gnome() -> bool:
+    if not sys.platform.startswith("linux"):
+        return False
+    desktop = os.environ.get("XDG_CURRENT_DESKTOP", "") or os.environ.get(
+        "DESKTOP_SESSION", ""
+    )
+    return "gnome" in desktop.lower()
+
+
+if _is_gnome():
     os.environ.setdefault("QT_QPA_PLATFORMTHEME", "generic")
 
 from PySide6.QtWidgets import QApplication
