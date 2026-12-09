@@ -41,6 +41,7 @@ class DownloadWorker(QThread):
         self._n = len(items)
         self._title = ""
         self._last: tuple[int, str] | None = None
+        self._music_dir.mkdir(exist_ok=True)
 
     def run(self) -> None:
         ok_count = 0

@@ -12,7 +12,7 @@ ProgressCallback = Callable[[dict], None]
 
 
 class YDL:
-    def __init__(self, tmp_dir: Path = Path("tmp"), quality: str = "256") -> None:
+    def __init__(self, tmp_dir: Path, quality: str = "256") -> None:
         self.tmp_dir = tmp_dir
         self.out_dir = tmp_dir / "in_progress"
         self.quality = quality

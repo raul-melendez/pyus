@@ -13,7 +13,7 @@ CoverSource = str | Path  # ----- url or local path
 
 
 class Tagger:
-    def __init__(self, tmp_dir: Path = Path("tmp")) -> None:
+    def __init__(self, tmp_dir: Path) -> None:
         self.tmp_dir = tmp_dir
         self.out_dir = tmp_dir / "done"
         self.tmp_dir.mkdir(parents=True, exist_ok=True)

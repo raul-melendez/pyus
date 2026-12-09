@@ -21,7 +21,7 @@ class MainWindow(QMainWindow):
         self.setMinimumSize(900, 600)
 
         # ----- state
-        self.config = Config.from_file()
+        self.config = Config.load()
         self.ydl = YDL(self.config.tmp_dir, self.config.quality)
         self.tagger = Tagger(self.config.tmp_dir)
         self.result = SearchResult(items=[])
