@@ -12,10 +12,13 @@ ProgressCallback = Callable[[dict], None]
 
 
 class YDL:
-    def __init__(self, tmp_dir: Path, quality: str = "256") -> None:
+    def __init__(
+        self, tmp_dir: Path, quality: str = "256", ffmpeg_dir: Path | None = None
+    ) -> None:
         self.tmp_dir = tmp_dir
         self.out_dir = tmp_dir / "in_progress"
         self.quality = quality
+        self.ffmpeg = ffmpeg_dir
         self.tmp_dir.mkdir(parents=True, exist_ok=True)
         self.out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -69,13 +72,19 @@ class YDL:
         track.out_file = self.out_dir / track.out_file
         return True
 
-    @staticmethod
-    def _base_opts() -> dict:
-        return {
-            "quiet": True,
-            "no_warnings": True,
-            "ffmpeg_location": str(Path(__file__).resolve().parents[2] / "bin"),
-        }
+    def _base_opts(self) -> dict:
+        return (
+            {
+                "quiet": True,
+                "no_warnings": True,
+                "ffmpeg_location": str(self.ffmpeg),
+            }
+            if self.ffmpeg
+            else {
+                "quiet": True,
+                "no_warnings": True,
+            }
+        )
 
     @staticmethod
     def _parse_artist(value: str | None) -> list[str]:

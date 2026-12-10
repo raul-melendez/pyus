@@ -22,7 +22,7 @@ class MainWindow(QMainWindow):
 
         # ----- state
         self.config = Config.load()
-        self.ydl = YDL(self.config.tmp_dir, self.config.quality)
+        self.ydl = YDL(self.config.tmp_dir, self.config.quality, self.config.ffmpeg_dir)
         self.tagger = Tagger(self.config.tmp_dir)
         self.result = SearchResult(items=[])
         self.to_download: list[ItemInfo] = []

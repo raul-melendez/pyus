@@ -13,6 +13,7 @@ CONF_FILE = CONF_DIR / "config.toml"
 class Config:
     music_dir: Path
     quality: str
+    ffmpeg_dir: Path | None  # ----- None uses system bin
     tmp_dir: Path = DATA_DIR / "tmp"
     base_file: Path = DATA_DIR / "history.db"
 
@@ -26,6 +27,7 @@ class Config:
                 f.write(
                     f"""music_dir = "{Path.home() / "Music"}"
 quality = "128"
+ffmpeg_dir = "{DATA_DIR / "bin"}"
 """
                 )
 
@@ -37,14 +39,20 @@ quality = "128"
         return cls(
             music_dir=Path(config.get("music_dir", str(Path.home() / "Music"))),
             quality=config.get("quality", "128"),
+            ffmpeg_dir=Path(config.get("ffmpeg_dir"))
+            if config.get("ffmpeg_dir")
+            else None,
         )
 
     @classmethod
-    def save(cls, music_dir: str, quality: str) -> "Config":
+    def save(
+        cls, music_dir: str, quality: str, ffmpeg_dir: str | None = None
+    ) -> "Config":
         with CONF_FILE.open("w") as f:
             f.write(
                 f"""music_dir = "{music_dir}"
 quality = "{quality}"
+ffmpeg_dir = "{ffmpeg_dir}"
 """
             )
         return cls.load()

@@ -6,11 +6,12 @@ import tempfile
 from pathlib import Path
 
 import requests
+from platformdirs import user_data_dir
 
 REPO = "FFmpeg-Builds/FFmpeg-Builds"
 TAG = "autobuild-2026-12-06-12-40"
 VARIANT = "lgpl"
-OUT_DIR = Path(__file__).resolve().parent.parent / "bin"
+OUT_DIR = Path(user_data_dir("pyus")) / "bin"
 BASE_URL = f"https://github.com/{REPO}/releases/download/{TAG}"
 
 
